@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.vite/
+
+.env
+.env.local
+backend/.env
+
+firebase-service-account.json
+liquiflow-firebase-adminsdk-fbsvc-9bc7c943fc.json
+*firebase-adminsdk*.json
+
+*.log
+.DS_Store

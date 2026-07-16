@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Deploy with: firebase deploy --only storage (run from this firebase/
+// directory). Mirrors firestore.rules' write posture: the client SDK never
+// writes to Storage directly — profile photo uploads go through the
+// backend's Admin SDK (backend/src/routes/merchantRoutes.js,
+// POST /me/profile/photo), which bypasses these rules entirely. These
+// rules only govern requests from the client Storage SDK, which this app
+// does not use for writes at all.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Profile photos are uploaded with `public: true` by the backend and
+    // served via a public googleapis.com URL — read access here doesn't
+    // need to be open, since the client never fetches through the Storage
+    // SDK's authenticated read path, only the public URL. Deny by default.
+    match /{allPaths=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}
