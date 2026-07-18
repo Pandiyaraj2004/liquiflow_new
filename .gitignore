@@ -13,3 +13,4 @@ liquiflow-firebase-adminsdk-fbsvc-9bc7c943fc.json
 
 *.log
 .DS_Store
+.claude/
