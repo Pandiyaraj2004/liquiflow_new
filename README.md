@@ -1,5 +1,28 @@
 # LiquiFlow
 
+> A treasury demonstration that models how captured payments become available balances and reserves.
+
+**React · Node.js · Express · Firebase · Jest**
+
+## At a glance
+
+- Risk-based allocation between a liquid pool and a reserve vault.
+- Merchant and admin workflows for refunds, disputes, maturity, and settlements.
+- Service-layer tests and detailed architecture documentation.
+
+## Explore the implementation
+
+| Start here | What to inspect |
+| --- | --- |
+| [backend/src/services](backend/src/services) | Business logic |
+| [backend/src/routes](backend/src/routes) | API and route tests |
+| [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) | System design |
+| [PAYMENT_FLOW.md](PAYMENT_FLOW.md) | Payment lifecycle |
+
+---
+
+## Detailed guide
+
 **Post-authorization treasury middleware for payment platforms** — a full-stack FinTech demonstration app that sits *behind* a payment gateway, scores every captured transaction for risk in real time, and splits the funds between an instantly available **Liquid Pool** and a time-locked **Reserve Vault** that matures automatically.
 
 LiquiFlow does **not** process cards. It models what happens *after* a capture event arrives: risk scoring, liquidity splitting, reserve maturation, refunds, chargebacks with clawback, settlement payouts, and the full merchant/admin operational surface around all of it.
@@ -213,8 +236,8 @@ Pre-seeded accounts used by the end-to-end test pass (left in place intentionall
 
 | Role | Credentials | Notes |
 | --- | --- | --- |
-| **Admin** | `Pandiabi` / `Pandiabi123` | Set via `ROOT_ADMIN_ACCESS_ID`/`ROOT_ADMIN_ACCESS_TOKEN` in `backend/.env` |
-| **Merchant** | `liquiflow-demo-merchant@example.com` / `DemoMerchant#2026` | "Test Co", ELECTRONICS vector, fully onboarded, with captured/refunded/disputed transactions and locked reserve capsules |
+| **Admin** | Configure your own local credentials | Set `ROOT_ADMIN_ACCESS_ID` and `ROOT_ADMIN_ACCESS_TOKEN` in `backend/.env` |
+| **Merchant** | Create a dedicated local test account | Use fictional merchant data in a separate development project |
 
 ## Core Business Rules
 
@@ -303,3 +326,7 @@ See [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md) for the full walkthrough. Short
 - **Multi-currency normalization** for cross-tenant admin totals.
 - **Rate limiting & request logging** middleware for the public API surface.
 - **Code-splitting** the frontend bundle (currently a single ~1.6 MB chunk, fine for a demo).
+
+---
+
+Built by **Pandiyaraj A** · [Portfolio](https://pandiyaraj.netlify.app/) · [GitHub](https://github.com/Pandiyaraj2004) · [LinkedIn](https://www.linkedin.com/in/pandiyaraj-a-mca/)
